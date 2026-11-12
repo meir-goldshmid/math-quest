@@ -1,0 +1,67 @@
+/* Math Quest additions on top of the shared English Quest stylesheet: math typesetting, keypad, figures, learn cards. */
+
+/* ---------- math text */
+.math { font-family: 'Fredoka', 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+:root.neon .math { font-family: 'Rubik', 'Segoe UI', Arial, sans-serif; }
+.math.q { font-size: clamp(26px, 6.5vw, 40px); font-weight: 700; text-align: center; margin: 10px 0 14px; line-height: 1.5; color: var(--pri, #2563eb); white-space: nowrap; overflow-x: auto; overflow-y: hidden; }
+.math.q:has(br) { white-space: normal; }
+.math.ans { font-size: 26px; font-weight: 700; display: inline-block; }
+.math.inline, .math.exline { display: inline; }
+.math.exline { display: block; font-size: 22px; padding: 4px 0; }
+.math sup { font-size: .6em; vertical-align: .9em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; font-size: .82em; line-height: 1.05; }
+.fr .fn { padding: 0 .2em; border-bottom: .09em solid currentColor; }
+.fr .fd { padding: 0 .2em; }
+.opt .math.ans { font-size: 24px; }
+.why .math.inline { font-weight: 600; }
+
+/* figures */
+svg.fbar { width: min(320px, 90%); display: block; margin: 6px auto; }
+svg.fbar rect { fill: #fff; stroke: #7c3aed; stroke-width: 2.5; }
+svg.fbar rect.on { fill: #f59e0b; }
+svg.rpic { width: min(300px, 92%); display: block; margin: 0 auto; }
+svg.rpic rect { fill: rgba(56,189,248,.25); stroke: #0284c7; stroke-width: 3; }
+svg.rpic text { font: 700 18px 'Fredoka', Arial, sans-serif; fill: currentColor; }
+:root.neon svg.fbar rect { fill: #0b1020; stroke: #22d3ee; }
+:root.neon svg.fbar rect.on { fill: #e879f9; }
+:root.neon svg.rpic rect { fill: rgba(34,211,238,.15); stroke: #22d3ee; }
+
+/* ---------- challenge card */
+.mathchal .qhe { justify-content: center; gap: 8px; align-items: center; }
+.mathchal .prompt-he { font-size: 20px; line-height: 1.5; text-align: center; }
+.options.few { grid-template-columns: repeat(3, 1fr); display: grid; }
+.options .opt span { font-size: 24px; font-weight: 700; }
+.num-in { font-size: 30px !important; text-align: center; max-width: 220px; letter-spacing: 1px; }
+.num-in.good { border-color: #22c55e !important; background: #dcfce7; }
+:root.neon .num-in.good { background: rgba(52,211,153,.18); }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(340px, 100%); margin: 10px auto 0; align-self: center; }
+.key { font: 700 24px 'Fredoka', Arial, sans-serif; padding: 12px 0; border-radius: 14px; border: 0; background: #eef2ff; color: #1e293b; box-shadow: 0 3px 0 #c7d2fe; cursor: pointer; touch-action: manipulation; }
+.key:active { transform: translateY(2px); box-shadow: 0 1px 0 #c7d2fe; }
+.key.del { background: #fee2e2; box-shadow: 0 3px 0 #fecaca; }
+:root.neon .key { background: #1c2547; color: #e8ecff; box-shadow: 0 3px 0 #0a0f22, 0 0 0 1px rgba(34,211,238,.25); font-family: 'Rubik', Arial, sans-serif; }
+:root.neon .key.del { color: #fb7185; }
+@media (pointer: fine) and (min-width: 700px) { .keypad { width: 280px; } .key { padding: 8px 0; font-size: 20px; } }
+
+/* ---------- learn cards */
+.lcard { text-align: center; display: grid; gap: 10px; cursor: default; }
+.lcard .lx { font-size: 19px; line-height: 1.6; margin: 0; }
+.lcard .lex { background: rgba(56,189,248,.1); border-radius: 16px; padding: 10px 14px; }
+:root.neon .lcard .lex { background: rgba(34,211,238,.08); box-shadow: inset 0 0 0 1px rgba(34,211,238,.2); }
+.lcard .btn.round { justify-self: center; }
+.story-intro { text-align: center; display: grid; gap: 12px; justify-items: center; }
+.clock { display: block; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted, #64748b); margin: 4px 0; }
+
+/* ---------- platformer bar for digit gates */
+.spellbar .math.sb { font-size: 20px; font-weight: 700; display: inline; }
+.spellbar .sbhe { font-size: 14px; opacity: .85; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- rush extras */
+.r-hearts { font-size: 18px; }
+.rush-result .r-stats { grid-template-columns: repeat(4, 1fr); }
+.stage.arcade { opacity: .9; border-style: dashed; }
+.stage .sc { opacity: .7; }
+.lxp { display: grid; text-align: center; } .lxp small { color: var(--muted, #64748b); }
+
+/* ---------- 3D runner prompt (rendered math inside the shared runner's top panel) */
+.r3-math { display: grid; gap: 2px; text-align: center; font-size: 18px; font-weight: 600; }
+.r3-math .math.q { font-size: clamp(20px, 4.5vw, 30px); margin: 0; }

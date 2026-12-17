@@ -20,7 +20,17 @@ export const STAGES_TEST = [
   { id: 'test', em: '📝', name: 'מבחן' },
   { id: 'boss', em: '💀', name: 'Boss Rush' },
 ];
-export const stagesFor = u => (u && u.track !== 'kids' ? STAGES_TEST : STAGES_KIDS);
+// Ninth grade: calm practice first, the clock only later, and the school-style test as the finish line. All open from the start.
+export const STAGES_NINTH = [
+  { id: 'learn', em: '📘', name: 'הסבר ודוגמאות', sub: 'כמה כרטיסים ושלוש שאלות' },
+  { id: 'drill', em: '✏️', name: 'תרגול רגוע', sub: 'בלי שעון, עם דרך פתרון מלאה' },
+  { id: 'story', em: '🕵️', name: 'בעיות מילוליות', sub: 'חמש בעיות מהחיים' },
+  { id: 'rush1', em: '⚡', name: 'Rush', sub: 'בחירה מהירה וקומבו' },
+  { id: 'boss', em: '💀', name: 'Boss Rush', sub: 'שלושה לבבות מול הבוס' },
+  { id: 'test', em: '📝', name: 'מבחן', sub: 'ציון עד 100, בלי עזרה' },
+];
+export const isOpen = u => u?.track === 'ninth';
+export const stagesFor = u => (isOpen(u) ? STAGES_NINTH : u && u.track !== 'kids' ? STAGES_TEST : STAGES_KIDS);
 
 const DEF = () => ({
   v: 1, name: '', track: 'kids', coins: 0, points: 0,   // points: lifetime Rush points (the rank)
@@ -122,11 +132,12 @@ export function finishStage(u, i, stars, score) {
   return stars > (old.stars || 0);
 }
 export function unitDone(u) { return stageStars(u.id, stagesFor(u).length - 1) > 0; }
-export function unitUnlocked(units, idx) { return S.settings.unlockAll || idx === 0 || unitDone(units[idx - 1]); }
+export function unitUnlocked(units, idx) { return S.settings.unlockAll || isOpen(units[idx]) || idx === 0 || unitDone(units[idx - 1]); }
 export function stageUnlocked(units, idx, si) {
-  return unitUnlocked(units, idx) && (S.settings.unlockAll || si === 0 || stageStars(units[idx].id, si - 1) > 0);
+  return unitUnlocked(units, idx) && (S.settings.unlockAll || isOpen(units[idx]) || si === 0 || stageStars(units[idx].id, si - 1) > 0);
 }
 export function currentUnit(units) {
+  if (isOpen(units[0])) return Math.max(0, units.findIndex(u => u.id === S.last));   // the topic opened last
   let i = 0; while (i < units.length - 1 && unitDone(units[i])) i++; return i;
 }
 
@@ -142,6 +153,9 @@ export function grade(key, ok) {
 }
 export const box = key => S.items[key]?.b ?? -1;
 export const isDue = key => { const it = S.items[key]; return !!it && it.due <= Date.now(); };
+export const started = u => u.gens.some(g => box(`${u.id}:${g.id}`) >= 0);
+// 0..1: how well the topic's exercise types are known (3 right in a row = known)
+export const mastery = u => u.gens.reduce((a, g) => a + Math.max(0, Math.min(3, box(`${u.id}:${g.id}`))), 0) / (3 * u.gens.length);
 export const mastered = () => Object.values(S.items).filter(i => i.b >= 3).length;
 
 export function reset() { const { name, track } = S; S = Object.assign(DEF(), { name, track }); save(); }

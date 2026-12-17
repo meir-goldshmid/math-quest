@@ -65,3 +65,47 @@ svg.rpic text { font: 700 18px 'Fredoka', Arial, sans-serif; fill: currentColor;
 /* ---------- 3D runner prompt (rendered math inside the shared runner's top panel) */
 .r3-math { display: grid; gap: 2px; text-align: center; font-size: 18px; font-weight: 600; }
 .r3-math .math.q { font-size: clamp(20px, 4.5vw, 30px); margin: 0; }
+
+/* ---------- Hebrew with formulas, rules, solution steps (all looks and the worksheets) */
+.rich .rl { display: block; }
+span.rich .rl { display: inline; }
+span.prompt-he.rich .rl { display: block; }
+.rich .math.inline { unicode-bidi: isolate; white-space: nowrap; }
+.options .opt span.rich, .options .opt .rl { font-size: 23px; font-weight: 600; }
+.options .opt .math.inline { white-space: normal; }
+.rulebox { display: grid; gap: 8px; align-content: start; }
+.rulebox .rt { font-size: 20px; }
+.rulebox .lx { font-size: 18px; line-height: 1.6; }
+.rulebox .exline { font-size: 21px; text-align: center; padding: 3px 0; overflow-x: auto; }
+.steps { text-align: start; display: grid; gap: 4px; margin-top: 4px; font-size: 18px; }
+.steps .rl { padding: 2px 10px; border-inline-start: 3px solid currentColor; }
+.steps .rl[dir="ltr"] { border-inline-start: 0; border-right: 3px solid currentColor; text-align: right; }
+.steps .math.inline { overflow-wrap: anywhere; }
+.helpbtn { justify-self: center; font: inherit; font-size: 15px; font-weight: 500; color: var(--muted, #5b6386); background: none; border: 1.5px dashed var(--line, #c7cde0); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.helpbtn:hover { color: var(--ink); border-color: var(--pri); }
+.modal.rules { display: grid; gap: 12px; }
+.modal.rules .rulebox { border: 1.5px solid var(--line, #c7cde0); border-radius: 16px; padding: 14px; }
+.rules-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .rules-head h2 { margin: 0; }
+.missed { text-align: start; margin: 12px 0; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.missed summary { cursor: pointer; font-weight: 600; } .miss { border-top: 1px solid var(--line); padding: 12px 0; margin-top: 10px; } .miss .math.q { font-size: 24px; margin: 4px 0; } .miss .math.ans { font-size: 20px; }
+.m-ans { font-weight: 600; }
+
+/* ---------- graphs, tables and drawings */
+.fig { margin: 4px auto; width: 100%; text-align: center; color: var(--ink, #1f2547); }
+.fig svg { display: block; margin: 0 auto; width: 100%; }
+svg.graph { max-width: 340px; }
+svg.graph text, svg.geo text { font-family: 'Rubik', Arial, sans-serif; fill: currentColor; }
+svg.graph .grid { stroke: var(--line, #d7dbe8); stroke-width: 1; }
+svg.graph .axis { stroke: currentColor; stroke-width: 1.6; }
+svg.graph .tick { font-size: 9px; opacity: .7; } svg.graph .axname { font-size: 12px; font-weight: 600; }
+svg.graph .fn { fill: none; stroke: var(--pri, #6b4bc4); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg.graph .fn.c1 { stroke: var(--alt, #c2417c); stroke-dasharray: 9 5; } svg.graph .fn.cg { stroke: currentColor; opacity: .55; stroke-dasharray: 5 7; }
+svg .pt { fill: var(--alt, #c2417c); stroke: var(--card, #fff); stroke-width: 1.5; }
+svg.graph .ptname { font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--card, #fff); stroke-width: 4px; }
+.legend { display: flex; justify-content: center; gap: 18px; font-size: 15px; font-weight: 600; margin-top: 4px; } .lg { display: inline-flex; align-items: center; gap: 6px; }
+.lg i { width: 24px; border-top: 3px solid var(--pri, #6b4bc4); } .lg.c1 i { border-top: 3px dashed var(--alt, #c2417c); }
+svg.geo .shape { fill: color-mix(in srgb, var(--pri, #6b4bc4) 9%, transparent); stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+svg.geo .seg { stroke: var(--pri, #6b4bc4); stroke-width: 2; } svg.geo .rmark { fill: none; stroke: currentColor; stroke-width: 1.4; }
+svg.geo text { font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--card, #fff); stroke-width: 3px; } svg.geo .vname { fill: var(--alt, #c2417c); } svg.geo .angle { font-size: 12.5px; }
+.ftab { border-collapse: collapse; margin: 6px auto; font-size: 20px; font-variant-numeric: tabular-nums; } .ftab :is(th, td) { border: 1.5px solid var(--line, #c7cde0); padding: 8px 14px; min-width: 44px; } .ftab th { background: color-mix(in srgb, var(--pri, #6b4bc4) 12%, transparent); }
+@media (max-width: 480px) { .ftab { font-size: 17px; } .ftab :is(th, td) { padding: 7px 9px; min-width: 36px; } }

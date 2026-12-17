@@ -41,3 +41,9 @@ svg.rpic rect { fill: #f3f4f6; stroke: #333; stroke-width: 2; } svg.rpic text { 
   body { background: #fff; } .no-print { display: none; }
   .sheet { margin: 0; box-shadow: none; page-break-after: always; width: 210mm; height: 297mm; }
 }
+/* ninth grade: drawings need room, so sheets flow over as many pages as they need */
+.pq .fig svg { max-width: 62mm; } .pq .fig svg.geo { max-height: 42mm; } .rc .fig svg { max-width: 48mm; }
+.ftab { font-size: 14px; } .ftab :is(th, td) { padding: 3px 8px; min-width: 0; } .rulebox .exline, .rc .exline { font-size: 15px; } .keylist .rich { display: block; } .keylist .math.inline { white-space: normal; }
+.flow .sheet { overflow: visible; } .flow .pch { flex-wrap: wrap; justify-content: flex-start; font-size: 15px; gap: 4px 14px; } .flow .rc { break-inside: avoid; }
+@media print { .flow .sheet { height: auto; min-height: 0; page: flow; width: auto; padding: 0; } @page flow { size: A4; margin: 12mm 14mm; } }
+.keylist .rl { display: block; text-align: right; }

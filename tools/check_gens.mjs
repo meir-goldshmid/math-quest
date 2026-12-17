@@ -19,8 +19,9 @@ for (const t of Object.values(TRACKS)) {
         const r = maker(i * 7919 + 13), p = g.f(r); total++;
         const where = `${t.id}/${u.id}/${g.id}#${i}`;
         const fail = m => { bad++; if (bad < 80) console.log(where, m, JSON.stringify(p)); };
-        if (!p || !p.q || !p.he || p.a == null || p.a === '') { fail('missing field'); continue; }
+        if (!p || (!p.q && !p.fig && !p.he) || typeof p.q !== 'string' || !p.he || p.a == null || p.a === '') { fail('missing field'); continue; }
         const txt = JSON.stringify(p);
+        if (/--|− −|\+ −|\+ -|\+ 0(?![.\d])|^0x/.test((p.q || '') + '\n' + (p.choices || []).join('\n')) && t.id === 'ninth' && !/\^\{/.test(p.q)) fail('untidy formula');
         if (/NaN|undefined|Infinity|\[object/.test(txt)) fail('NaN/undefined in problem');
         if (!check(p.a, p)) fail('answer fails its own check');
         if (p.choices && !p.choices.includes(p.a)) fail('choices do not contain the answer');
@@ -30,6 +31,7 @@ for (const t of Object.values(TRACKS)) {
         if (!p.choices && o.length < 3) fail('too few options ' + o.join('|'));
         if (o.filter(x => x !== String(p.a)).some(x => check(x, p))) fail('a wrong option is accepted as right: ' + o.join('|'));
         if (!p.choices && isNaN(parseNum(String(p.a).split(',')[0])) && !/^\d+:\d+$/.test(p.a)) fail('non-numeric typed answer');
+        if (t.id === 'ninth' && p.choices && p.choices.length < 2) fail('too few choices');
       }
     }
   }

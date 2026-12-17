@@ -5,7 +5,7 @@
 // Same contract as English Quest's rush.js; the question card is Math Quest's own (fractions, keypad).
 import { h, wait } from './ui.js';
 import { sfx, stop } from './audio.js';
-import { runChallenge, answerEl } from './challenges.js';
+import { runChallenge, answerEl, choiceEl } from './challenges.js';
 import { grade } from './store.js';
 
 export const MEDALS = { diamond: ['💎', 'יהלום'], gold: ['🥇', 'זהב'], silver: ['🥈', 'כסף'], bronze: ['🥉', 'ארד'] };
@@ -66,7 +66,7 @@ export function runRush(host, challenges, { timer = 40, choice = 20, title = 'Ru
       if (gone()) return;
       if (first === 'timeout') {
         answered = false; grade(ch.item.key, false); sfx('bad');
-        box.innerHTML = ''; box.append(h('div.r-timeout', {}, '⏰ נגמר הזמן!', h('div.fb-title', {}, 'התשובה:'), answerEl(ch.item.p.a)));
+        box.innerHTML = ''; box.append(h('div.r-timeout', {}, '⏰ נגמר הזמן!', h('div.fb-title', {}, 'התשובה:'), ch.item.p.choices ? choiceEl(ch.item.p.a) : answerEl(ch.item.p.a)));
         miss(ch);
         await wait(2000);
       } else if (first) {

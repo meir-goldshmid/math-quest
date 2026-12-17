@@ -9,6 +9,7 @@
 //   choices a fixed list of options (the question is then multiple choice only)
 //   opts    hand-made wrong answers for multiple choice (otherwise they are made automatically)
 //   tol     accepted absolute error (rounded answers)
+//   fig     a graph, table or drawing (see figures.js);  ordered: "2,3" is a point, so the order counts
 //   why     a short Hebrew explanation shown after a mistake
 //   gate    digits collected in a level gate (filled automatically for small whole answers)
 import { rng } from './levels.js';
@@ -79,6 +80,8 @@ const sameOne = (u, a, p) => {
 };
 // is the typed answer right for problem p?
 export function check(user, p) {
+  if (p.choices) return String(user) === String(p.a);
+  if (p.ordered) user = String(user).replace(/[()]/g, '');             // a point may be typed as 2,3 or (2,3)
   const answers = [p.a, ...(p.alt || [])];
   return answers.some(a => {
     const A = String(a);
